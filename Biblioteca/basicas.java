@@ -187,6 +187,72 @@ public class basicas {
         return resultado;
     }
 
+    public static int[][] calcularAdjuntaTranspuesta3x3(int[][] m) {
+
+    int[][] adj = new int[3][3];
+
+    adj[0][0] =  (m[1][1] * m[2][2] - m[1][2] * m[2][1]);
+    adj[0][1] = -(m[1][0] * m[2][2] - m[1][2] * m[2][0]);
+    adj[0][2] =  (m[1][0] * m[2][1] - m[1][1] * m[2][0]);
+
+    adj[1][0] = -(m[0][1] * m[2][2] - m[0][2] * m[2][1]);
+    adj[1][1] =  (m[0][0] * m[2][2] - m[0][2] * m[2][0]);
+    adj[1][2] = -(m[0][0] * m[2][1] - m[0][1] * m[2][0]);
+
+    adj[2][0] =  (m[0][1] * m[1][2] - m[0][2] * m[1][1]);
+    adj[2][1] = -(m[0][0] * m[1][2] - m[0][2] * m[1][0]);
+    adj[2][2] =  (m[0][0] * m[1][1] - m[0][1] * m[1][0]);
+
+    int[][] adjunta = new int[3][3];
+
+    for (int i = 0; i < 3; i++) {
+        for (int j = 0; j < 3; j++) {
+            adjunta[i][j] = adj[j][i];
+        }
+    }
+
+    return adjunta;
+}
+
+public static double[][] calcularInversa3x3(int[][] matriz) {
+
+    int det = determinant3x3(matriz);
+
+    if (det == 0) {
+        throw new ArithmeticException(
+                "La matriz no tiene inversa porque su determinante es 0");
+    }
+
+    int[][] adjunta = calcularAdjuntaTranspuesta3x3(matriz);
+
+    double[][] inversa = new double[3][3];
+
+    for (int i = 0; i < 3; i++) {
+        for (int j = 0; j < 3; j++) {
+            inversa[i][j] = (double) adjunta[i][j] / det;
+        }
+    }
+
+    return inversa;
+}
+
+public static double[][] calcularIdentidad(int[][] A, double[][] B) {
+
+    double[][] resultado = new double[A.length][B[0].length];
+
+    for (int i = 0; i < A.length; i++) {
+        for (int j = 0; j < B[0].length; j++) {
+            for (int k = 0; k < A[0].length; k++) {
+
+                resultado[i][j] += A[i][k] * B[k][j];
+
+            }
+        }
+    }
+
+    return resultado;
+}
+
 
     public static void printArray(int[][] array) {
         for (int[] row : array) {
@@ -196,6 +262,15 @@ public class basicas {
             System.out.println();
         }
     }
+
+     public static void printArrayDecimal(double[][] array) {
+    for (double[] row : array) {
+        for (double element : row) {
+            System.out.print(element + " ");
+        }
+        System.out.println();
+    }
+}
 
 
 
