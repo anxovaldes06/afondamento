@@ -6,11 +6,11 @@ public class testEcuaciones {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
 
-        System.out.println("dame un array 2x2 : A matriz de coeficientes");
+        System.out.println("dame un array de constantes a 2x2");
         int[][] coeficientes = basicas2.fillFromKeyboard(sc, 2, 2);
         basicas2.print2DArray(coeficientes);
 
-        System.out.println("dame una array de constantes b: 2 filas x 1 col:");
+        System.out.println("dame un array de constantes b 2x1");
         int[][] independientes = basicas2.fillFromKeyboard(sc, 2, 1);
 
         basicas2.print2DArray(independientes);
